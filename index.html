@@ -232,15 +232,30 @@ video{aspect-ratio:4/3;object-fit:cover}
 
 /* ---- voice cursor (no !important position lock) ---- */
 #voiceCursor{
-  position:fixed;left:0;top:0;width:38px;height:38px;z-index:1200;pointer-events:none;
-  margin:-19px 0 0 -19px;transition:transform .55s cubic-bezier(.22,.9,.24,1);opacity:0;
+  position:fixed;left:0;top:0;width:46px;height:46px;z-index:1200;pointer-events:none;
+  margin:-23px 0 0 -23px;opacity:0;
+  transition:transform .55s cubic-bezier(.22,.9,.24,1),opacity .25s ease;
 }
 #voiceCursor.show{opacity:1}
 #voiceCursor .ring{
   position:absolute;inset:0;border-radius:50%;border:3px solid var(--accent);
-  box-shadow:0 0 0 3px rgba(34,211,238,.25),0 0 18px rgba(34,211,238,.75);
+  box-shadow:0 0 0 4px rgba(34,211,238,.22),0 0 22px rgba(34,211,238,.8);
 }
-#voiceCursor .core{position:absolute;inset:13px;border-radius:50%;background:var(--accent)}
+#voiceCursor .core{position:absolute;inset:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(34,211,238,.9)}
+#voiceCursor .vc-label{
+  position:absolute;top:52px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font-size:11px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:999px;
+  background:rgba(5,8,20,.92);color:#22d3ee;border:1px solid rgba(34,211,238,.55);
+  box-shadow:0 4px 14px rgba(0,0,0,.5);max-width:58vw;overflow:hidden;text-overflow:ellipsis;
+}
+#voiceCursor.label-left .vc-label{left:auto;right:54px;top:9px;transform:none}
+#voiceCursor.label-right .vc-label{left:54px;right:auto;top:9px;transform:none}
+#voiceCursor.listening .ring{animation:vcPulse 2.1s ease-out infinite}
+@keyframes vcPulse{
+  0%{box-shadow:0 0 0 0 rgba(34,211,238,.55),0 0 22px rgba(34,211,238,.8)}
+  70%{box-shadow:0 0 0 18px rgba(34,211,238,0),0 0 22px rgba(34,211,238,.8)}
+  100%{box-shadow:0 0 0 0 rgba(34,211,238,0),0 0 22px rgba(34,211,238,.8)}
+}
 #voiceCursor.click .ring{animation:cursorClick .45s ease}
 @keyframes cursorClick{0%{transform:scale(1)}40%{transform:scale(1.6);border-color:#fff}100%{transform:scale(1)}}
 
@@ -502,7 +517,7 @@ video{aspect-ratio:4/3;object-fit:cover}
     <input type="range" id="gfRadius" min="25" max="2000" step="25" value="150" />
     <div class="switch" style="margin-top:.4rem">
       <div><div class="swlabel">Guardian watch</div><div class="swsub">Alert when the wearer leaves the circle</div></div>
-      <div class="tgl" id="gfEnable" role="switch" aria-checked="false" tabindex="0"></div>
+      <div class="tgl" id="gfEnable" role="switch" aria-checked="false" tabindex="0" aria-label="Guardian watch"></div>
     </div>
     <div class="kv" style="margin-top:.5rem">
       <dt>Status</dt><dd id="gfStatus">Watch is off.</dd>
@@ -571,7 +586,7 @@ video{aspect-ratio:4/3;object-fit:cover}
     <div class="kv" style="margin-top:.6rem">
       <dt>Gemini</dt><dd id="keyStatus">Not saved</dd>
       <dt>Sarvam</dt><dd id="sarvamStatus">Not saved</dd>
-      <dt>Version</dt><dd id="aboutVersion">auralis-ai-v10</dd>
+      <dt>Version</dt><dd id="aboutVersion">auralis-ai-v11</dd>
     </div>
   </div>
 
@@ -616,19 +631,19 @@ video{aspect-ratio:4/3;object-fit:cover}
     <p class="hint">Each toggle is sent to the Arduino as <span class="mono">{"cmd":"module","name":...,"on":true}</span> when the stick is connected.</p>
     <div class="switch">
       <div><div class="swlabel">Ultrasonic (HC-SR04)</div><div class="swsub">ultrasonicOn</div></div>
-      <div class="tgl" id="modUltrasonic" role="switch" aria-checked="true" tabindex="0"></div>
+      <div class="tgl" id="modUltrasonic" role="switch" aria-checked="true" tabindex="0" aria-label="Ultrasonic sensor"></div>
     </div>
     <div class="switch">
       <div><div class="swlabel">Buzzer</div><div class="swsub">buzzerOn</div></div>
-      <div class="tgl" id="modBuzzer" role="switch" aria-checked="true" tabindex="0"></div>
+      <div class="tgl" id="modBuzzer" role="switch" aria-checked="true" tabindex="0" aria-label="Buzzer"></div>
     </div>
     <div class="switch">
       <div><div class="swlabel">GSM / SIM800L</div><div class="swsub">gsmOn</div></div>
-      <div class="tgl" id="modGsm" role="switch" aria-checked="true" tabindex="0"></div>
+      <div class="tgl" id="modGsm" role="switch" aria-checked="true" tabindex="0" aria-label="GSM module"></div>
     </div>
     <div class="switch">
       <div><div class="swlabel">Water sensor</div><div class="swsub">waterOn</div></div>
-      <div class="tgl" id="modWater" role="switch" aria-checked="true" tabindex="0"></div>
+      <div class="tgl" id="modWater" role="switch" aria-checked="true" tabindex="0" aria-label="Water sensor"></div>
     </div>
     <button class="btn wide small" id="modulesSync" style="margin-top:.3rem"><i data-lucide="refresh-cw"></i> Send all module states to stick</button>
   </div>
@@ -683,7 +698,7 @@ video{aspect-ratio:4/3;object-fit:cover}
   </div>
 
   <div class="card">
-    <h2><span class="dot"></span>Built-in voice commands</h2>
+    <h2><span class="dot"></span>Built-in voice commands <span class="pill" id="voiceHintCount">0</span></h2>
     <div class="logbox" id="builtinCmds" style="max-height:200px"></div>
   </div>
 </section>
@@ -923,7 +938,7 @@ video{aspect-ratio:4/3;object-fit:cover}
   </div>
 </div>
 
-<div id="voiceCursor" aria-hidden="true"><div class="ring"></div><div class="core"></div></div>
+<div id="voiceCursor" aria-hidden="true"><div class="ring"></div><div class="core"></div><div class="vc-label" id="voiceCursorLabel">Listening</div></div>
 <div id="toastHost" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.js"></script>
@@ -939,7 +954,7 @@ video{aspect-ratio:4/3;object-fit:cover}
   /* ------------------------- tiny helpers ------------------------- */
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var VER = 'auralis-ai-v10';
+  var VER = 'auralis-ai-v11';
   var LS_KEY = 'auralis.state.v10';
   var LS_SYNC = 'auralis.cursor.sync.v10';
 
@@ -1141,29 +1156,47 @@ video{aspect-ratio:4/3;object-fit:cover}
 
   function normTxt(s) {
     return String(s || '').toLowerCase()
-      .replace(/[^\p{L}\p{N} ]+/gu, ' ')
+      .replace(/[^\p{L}\p{N}\p{M} ]+/gu, ' ')
       .replace(/\s+/g, ' ').trim();
   }
 
-  function speak(text, force) {
+  function speak(text, force, interrupt) {
     if (!text) return;
     if (!force && !S.speakReplies) return;
     var item = String(text);
+    if (interrupt) {
+      /* a new action's confirmation replaces whatever is being said, so what the
+         user hears always belongs to the thing that just happened */
+      voice.queue = [];
+      voice.speaking = false;
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { }
+      if (voice.sarvamAudio) { try { voice.sarvamAudio.pause(); } catch (e) { } }
+      doSpeak(item);
+      return;
+    }
     if (voice.speaking) { voice.queue = [item]; return; }   /* queue cap = 1 */
     doSpeak(item);
   }
 
   function recordSpoken(text) {
+    voice.lastText = String(text || '');
+    voice.history = voice.history || [];
+    voice.history.unshift({ t: Date.now(), text: voice.lastText });
+    if (voice.history.length > 20) voice.history.length = 20;
     voice.spoken.unshift({ t: Date.now(), s: normTxt(text) });
     if (voice.spoken.length > 8) voice.spoken.length = 8;
   }
 
+  var speechGen = 0;
+
   function doSpeak(text) {
+    speechGen++;
+    var gen = speechGen;
     voice.speaking = true;
     recordSpoken(text);
     var finished = false;
     var finish = function () {
-      if (finished) return;
+      if (finished || gen !== speechGen) return;
       finished = true;
       voice.speaking = false;
       voice.lastEndAt = Date.now();
@@ -1191,7 +1224,7 @@ video{aspect-ratio:4/3;object-fit:cover}
       var v = vs.filter(function (x) { return String(x.lang || '').toLowerCase().indexOf(want) === 0; })[0];
       if (v) u.voice = v;
     } catch (e) { }
-    var guard = setTimeout(function () { finish(); }, 1500 + text.length * 110);
+    var guard = setTimeout(function () { finish(); }, 900 + text.length * 90);
     u.onend = function () { clearTimeout(guard); finish(); };
     u.onerror = function () { clearTimeout(guard); finish(); };
     try { window.speechSynthesis.speak(u); } catch (e) { clearTimeout(guard); finish(); }
@@ -1279,7 +1312,9 @@ video{aspect-ratio:4/3;object-fit:cover}
     setVoiceUI();
     acquireWakeLock();
     log('voice', 'Voice Access started (' + r.lang + ')');
-    speak('Voice access on');
+    speak(S.lang === 'te'
+      ? 'వాయిస్ యాక్సెస్ ఆన్. తెరపై ఒక కర్సర్ కనిపిస్తుంది. అది ప్రతి బటన్ దగ్గరకు వెళ్లి నొక్కుతుంది.'
+      : 'Voice access on. A cursor is on the screen. It will move to each control and click it.');
   }
 
   function stopVoiceAccess() {
@@ -1300,6 +1335,7 @@ video{aspect-ratio:4/3;object-fit:cover}
       b.setAttribute('aria-pressed', voice.want ? 'true' : 'false');
       b.innerHTML = '<i data-lucide="' + (voice.want ? 'mic' : 'mic-off') + '"></i>';
     }
+    setCursorListening(voice.want);
     setText('#homeVoice', voice.want ? 'Listening continuously' : 'Off');
     var hb = $('#homeVoiceBtn');
     if (hb) hb.innerHTML = '<i data-lucide="' + (voice.want ? 'mic-off' : 'mic') + '"></i> ' + (voice.want ? 'Stop Voice Access' : 'Start Voice Access');
@@ -1379,17 +1415,72 @@ video{aspect-ratio:4/3;object-fit:cover}
     return true;
   }
 
-  function moveCursorTo(el) {
-    var c = $('#voiceCursor');
+  /* ---- the Voice Cursor: visible the whole time voice access is on ---- */
+  function cursorEl() { return $('#voiceCursor'); }
+
+  function cursorLabel(text) {
+    var l = $('#voiceCursorLabel');
+    if (l) l.textContent = text || 'Listening';
+  }
+
+  function placeCursorLabel(c, x) {
+    if (!c) return;
+    c.classList.remove('label-left', 'label-right');
+    if (x > window.innerWidth * 0.62) c.classList.add('label-left');
+    else if (x < window.innerWidth * 0.3) c.classList.add('label-right');
+  }
+
+  function cursorHome() {
+    var c = cursorEl();
+    if (!c) return;
+    var x = Math.round(window.innerWidth * 0.5);
+    placeCursorLabel(c, x);
+    c.style.transform = 'translate(' + x + 'px,' + Math.round(window.innerHeight - 150) + 'px)';
+    c.classList.remove('click');
+  }
+
+  function setCursorListening(on) {
+    var c = cursorEl();
+    if (!c) return;
+    c.classList.toggle('listening', !!on);
+    if (on) {
+      c.classList.add('show');
+      cursorLabel('Listening');
+      cursorHome();
+    } else {
+      c.classList.remove('show');
+      c.classList.remove('click');
+    }
+  }
+
+  function cursorHomeSoon() {
+    clearTimeout(cursorHomeSoon._t);
+    cursorHomeSoon._t = setTimeout(function () {
+      cursorHome();
+      if (!voice.want) {
+        setTimeout(function () {
+          var c = cursorEl();
+          if (c && !voice.want) c.classList.remove('show');
+        }, 900);
+      }
+    }, 1900);
+  }
+
+  function moveCursorTo(el, label) {
+    var c = cursorEl();
     if (!c || !el) return;
+    /* a pending "go home" from the previous command must not pull the cursor
+       away from the control it is gliding to now */
+    clearTimeout(cursorHomeSoon._t);
     var r = el.getBoundingClientRect();
     c.classList.add('show');
     c.classList.remove('click');
-    c.style.transform = 'translate(' + Math.round(r.left + r.width / 2) + 'px,' + Math.round(r.top + r.height / 2) + 'px)';
+    if (label) cursorLabel(label);
+    var cx = Math.round(r.left + r.width / 2);
+    placeCursorLabel(c, cx);
+    c.style.transform = 'translate(' + cx + 'px,' + Math.round(r.top + r.height / 2) + 'px)';
     void c.offsetWidth;
-    setTimeout(function () { c.classList.add('click'); }, 520);
-    clearTimeout(moveCursorTo._t);
-    moveCursorTo._t = setTimeout(function () { c.classList.remove('show'); }, 2600);
+    setTimeout(function () { c.classList.add('click'); }, 540);
   }
 
   function gotoView(id) {
@@ -1404,74 +1495,859 @@ video{aspect-ratio:4/3;object-fit:cover}
     else log('voice', 'No control with id ' + id);
   }
 
-  var BUILTIN = [
-    { p: ['panic', 'emergency', 'sos', 'help me'], run: function () { actClick('panicBtn'); } },
-    { p: ['stop listening', 'stop voice', 'voice off', 'stop listening now'], run: function () { stopVoiceAccess(); } },
-    { p: ['stop camera', 'camera off', 'close camera'], run: function () { stopAllCameras('voice command'); speak('Camera stopped'); } },
-    { p: ['start camera', 'open camera'], run: function () { gotoView('view-cam-scan'); setTimeout(startCamScan, 600); } },
-    { p: ['blind mode', 'blind'], run: function () { gotoView('view-controls'); setTimeout(function () { toggleBlindMode(true); }, 900); } },
-    { p: ['presentation', 'present mode'], run: function () { actClick('presentBtn'); } },
-    { p: ['read distance', 'obstacle distance', 'how far', 'distance now'], run: function () { announceDistance(true); } },
-    { p: ['battery', 'battery level'], run: function () { readBattery(); } },
-    { p: ['wallet balance', 'read balance', 'my money', 'how much money'], run: function () { readBalance(); } },
-    { p: ['dark mode', 'light mode', 'toggle theme', 'theme'], run: function () { actClick('themeToggle'); } },
-    { p: ['home', 'dashboard', 'main screen'], run: function () { gotoView('view-home'); } },
-    { p: ['track', 'map', 'gps'], run: function () { gotoView('view-track'); } },
-    { p: ['ask auralis', 'ask ai', 'assistant'], run: function () { gotoView('view-ask-ai'); } },
-    { p: ['register', 'registration', 'tracking id'], run: function () { gotoView('view-register'); } },
-    { p: ['guardian', 'safe zone', 'geofence'], run: function () { gotoView('view-guardian'); } },
-    { p: ['about', 'project details'], run: function () { gotoView('view-about'); } },
-    { p: ['controls', 'control panel'], run: function () { gotoView('view-controls'); } },
-    { p: ['cursor library', 'cursors', 'phrases'], run: function () { gotoView('view-cursor-library'); } },
-    { p: ['stick control', 'stick', 'hardware'], run: function () { gotoView('view-stick-control'); } },
-    { p: ['scan camera', 'object scan', 'scan'], run: function () { gotoView('view-cam-scan'); } },
-    { p: ['ticket', 'tickets'], run: function () { gotoView('view-ticket-scan'); } },
-    { p: ['money mode', 'money', 'wallet', 'notes'], run: function () { gotoView('view-money-mode'); } }
-  ];
+  /* =======================================================================
+     INTENT TABLE
+     Every dock view, panel, toggle and scan action, in English and Telugu.
+     An intent can carry:
+       view  - the dock button the cursor glides to and clicks first
+       el    - a control on the current screen the cursor clicks first
+       run   - what happens after that click
+       label - what the cursor says under itself
+       confirm / confirmTe - spoken after it runs, so a blind user hears it land
+     ======================================================================= */
+  var INTENTS = [];
+  var pendingSuggestion = null;
 
+  function I(o) {
+    o._p = (o.en || []).concat(o.te || []).map(function (p) { return normTxt(p); })
+      .filter(function (p, i, a) { return p && a.indexOf(p) === i; });
+    INTENTS.push(o);
+    return o;
+  }
+
+  /* ---------------- small actions the table points at ---------------- */
+  function actGoBack() {
+    if ($('#blindOverlay').classList.contains('open')) { toggleBlindMode(false); return; }
+    if ($('#presentOverlay').classList.contains('open')) { closePresentation(); return; }
+    if ($('#panicModal').classList.contains('open')) { cancelPanic(); return; }
+    if (currentView !== 'view-home') { switchView('view-home'); return; }
+    toast('Already on Home');
+  }
+  function actHelp() {
+    speak('You can say: open money mode. Scan this note. Scan this object. Check the expiry date. ' +
+      'Connect USB. Open touch controls. Open stick controls. Read distance. Where am I. ' +
+      'Turn off voice access. You can also say the name of any button you can see, and I will ' +
+      'move the cursor to it and click it. Or ask any question.', true, true);
+  }
+  function actScanNote() { startMoneyCam(); setTimeout(function () { scanNote(); }, 1500); }
+  function actScanObject() { startCamScan(); setTimeout(function () { detectObjects(); }, 1600); }
+  function actExpiry() { startCamScan(); setTimeout(function () { checkExpiry(); }, 1600); }
+  function actLight() { startCamScan(); setTimeout(function () { lightCheck(); }, 1600); }
+  function actColor() { startCamScan(); setTimeout(function () { colorCheck(); }, 1600); }
+  function actTicket() { startTicketCam(); setTimeout(function () { scanTicketFrame(); }, 1800); }
+  function actLocate() { startGeo(); updateTrack(); toast('Getting your location'); }
+  function actSetTarget() {
+    if (lastPos) setTarget(lastPos.lat, lastPos.lng, 'My position');
+    else speak('No GPS fix yet, so there is no target to set.', true);
+  }
+  function actClearTrack() {
+    if (guideLine) guideLine.setLatLngs([]);
+    log('track', 'Guidance track cleared');
+    toast('Track cleared');
+  }
+  function actGuardian(on) {
+    S.geofence.enabled = !!on;
+    if (on && lastPos) {
+      gCentre = { lat: lastPos.lat, lng: lastPos.lng };
+      S.geofence.lat = gCentre.lat; S.geofence.lng = gCentre.lng;
+      if (gCircle) gCircle.setLatLng([gCentre.lat, gCentre.lng]);
+    }
+    save();
+    var t = $('#gfEnable');
+    if (t) t.setAttribute('aria-checked', on ? 'true' : 'false');
+    renderGuardian();
+    if (on) startGeo();
+    log('guardian', 'Voice: guardian watch ' + (on ? 'on' : 'off'));
+  }
+  function actSettings() {
+    switchView('view-about');
+    var c = $('#settingsCard');
+    if (c) setTimeout(function () { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300);
+  }
+  function actClearLog() { S.log = []; save(); renderLogs(); log('ui', 'Black-box log cleared'); toast('Log cleared'); }
+  function actCopyLog() {
+    var txt = S.log.map(function (e) { return new Date(e.t).toISOString() + ' [' + e.c + '] ' + e.m; }).join('\n');
+    copyText(txt, 'Log copied');
+  }
+  function actReadLog() {
+    var last = S.log.slice(0, 3).map(function (e) { return e.m; }).join('. ');
+    speak(last || 'The log is empty.', true, true);
+  }
+  function actSonar(on) {
+    sonarOn = (on === undefined) ? !sonarOn : !!on;
+    var b = $('#sonarToggle');
+    if (b) {
+      b.classList.toggle('primary', sonarOn);
+      b.setAttribute('aria-pressed', sonarOn ? 'true' : 'false');
+    }
+    if (sonarOn) startSonar(); else stopSonar();
+    log('sonar', 'Voice: sonar ' + (sonarOn ? 'on' : 'off'));
+    speak(sonarOn ? 'Sonar on' : 'Sonar off', true);
+  }
+  function actMute() {
+    speak('Replies muted', true);
+    S.speakReplies = false;
+    save();
+    var b = $('#aiSpeakToggle');
+    if (b) { b.classList.remove('primary'); b.setAttribute('aria-pressed', 'false'); }
+    toast('Replies muted');
+  }
+  function actUnmute() {
+    S.speakReplies = true;
+    save();
+    var b = $('#aiSpeakToggle');
+    if (b) { b.classList.add('primary'); b.setAttribute('aria-pressed', 'true'); }
+    speak('Replies on', true);
+  }
+  function actAddMoney() {
+    if (!lastNote) { speak('Scan a note first, then say add money.', true); return; }
+    addBalance(lastNote, 'Scanned note');
+    speak(lastNote + ' rupees added. Balance ' + S.wallet.balance + ' rupees.', true);
+  }
+  function actSpendMoney() {
+    if (!lastNote) { speak('Scan a note first, then say spend.', true); return; }
+    addBalance(-lastNote, 'Spent');
+    speak(lastNote + ' rupees spent. Balance ' + S.wallet.balance + ' rupees.', true);
+  }
+  function actResetWallet() {
+    S.wallet = { balance: 0, tx: [] };
+    save(); renderWallet(); renderTelemetry();
+    log('wallet', 'Wallet reset by voice');
+    speak('Wallet reset. Balance zero rupees.', true);
+  }
+  function actDemo(on) { setSim(!!on); }
+  function actRegister() { doRegister(); }
+
+  /* ---------------- navigation ---------------- */
+  I({
+    id: 'nav.home', label: 'Home', labelTe: 'హోమ్', confirm: 'Opening Home', confirmTe: 'హోమ్ తెరుస్తున్నాను',
+    en: ['home', 'go home', 'go to home', 'back to home', 'main screen', 'dashboard', 'home screen', 'start screen', 'first page'],
+    te: ['హోమ్', 'హోమ్ పేజీ', 'ఇంటికి వెళ్ళు', 'మొదటి పేజీ'],
+    view: 'view-home'
+  });
+  I({
+    id: 'nav.back', label: 'Back', labelTe: 'వెనక్కి', confirm: 'Going back', confirmTe: 'వెనక్కి వెళ్తున్నాను',
+    en: ['back', 'go back', 'previous screen', 'previous', 'close this screen', 'close this'],
+    te: ['వెనక్కి', 'వెనుకకు', 'వెనక్కి వెళ్ళు'],
+    run: actGoBack
+  });
+  I({
+    id: 'nav.track', label: 'Track', confirm: 'Opening Track',
+    en: ['track', 'open track', 'map', 'open map', 'live map', 'gps map', 'navigation'],
+    te: ['మ్యాప్', 'లొకేషన్', 'దారి', 'ట్రాక్'],
+    view: 'view-track'
+  });
+  I({
+    id: 'nav.ask', label: 'Ask AI', labelTe: 'ఏఐ అడుగు', confirm: 'Opening Ask AI', confirmTe: 'ఏఐ తెరుస్తున్నాను',
+    en: ['ask ai', 'open ask ai', 'ask auralis', 'open assistant', 'assistant', 'open ask', 'chat'],
+    te: ['ఏఐ', 'ఏఐని అడుగు', 'ప్రశ్న అడుగు', 'ఏఐ తెరువు'],
+    view: 'view-ask-ai'
+  });
+  I({
+    id: 'nav.register', label: 'Register', confirm: 'Opening Register',
+    en: ['register', 'open register', 'registration', 'device registration', 'register device'],
+    te: ['నమోదు', 'రిజిస్టర్', 'పరికరం నమోదు'],
+    view: 'view-register'
+  });
+  I({
+    id: 'nav.guardian', label: 'Guardian', confirm: 'Opening Guardian',
+    en: ['guardian', 'open guardian', 'safe zone', 'geofence', 'guardian map'],
+    te: ['గార్డియన్', 'భద్రత', 'సురక్షిత ప్రాంతం'],
+    view: 'view-guardian'
+  });
+  I({
+    id: 'nav.about', label: 'About', confirm: 'Opening About',
+    en: ['about', 'open about', 'about project', 'project details', 'project information'],
+    te: ['వివరాలు', 'ప్రాజెక్ట్', 'ప్రాజెక్ట్ వివరాలు'],
+    view: 'view-about'
+  });
+  I({
+    id: 'nav.controls', label: 'Controls', confirm: 'Opening Controls',
+    en: ['controls', 'open controls', 'control panel', 'hardware controls', 'sonar page'],
+    te: ['నియంత్రణలు', 'కంట్రోల్స్'],
+    view: 'view-controls'
+  });
+  I({
+    id: 'nav.cursors', label: 'Cursor library', confirm: 'Opening the cursor library',
+    en: ['cursor library', 'open cursor library', 'voice commands', 'command library', 'cursors', 'my phrases', 'voice library'],
+    te: ['కర్సర్ లైబ్రరీ', 'ఆదేశాలు', 'వాయిస్ ఆదేశాలు'],
+    view: 'view-cursor-library'
+  });
+  I({
+    id: 'nav.stick', label: 'Stick controls', labelTe: 'స్టిక్ నియంత్రణలు',
+    confirm: 'Opening Stick controls', confirmTe: 'స్టిక్ నియంత్రణలు తెరుస్తున్నాను',
+    en: ['stick controls', 'open stick controls', 'stick control', 'open stick', 'hardware bridge', 'arduino', 'stick page'],
+    te: ['స్టిక్', 'స్టిక్ నియంత్రణలు', 'హార్డ్‌వేర్', 'ఆర్డునో'],
+    view: 'view-stick-control'
+  });
+  I({
+    id: 'nav.scan', label: 'Scan', labelTe: 'స్కాన్', confirm: 'Opening Scan', confirmTe: 'స్కాన్ తెరుస్తున్నాను',
+    en: ['scan', 'open scan', 'scan camera', 'camera page', 'object scanner'],
+    te: ['స్కాన్', 'కెమెరా', 'స్కాన్ తెరువు'],
+    view: 'view-cam-scan'
+  });
+  I({
+    id: 'nav.tickets', label: 'Tickets', confirm: 'Opening Tickets',
+    en: ['tickets', 'open tickets', 'ticket scanner', 'ticket page', 'bus ticket page', 'train ticket page'],
+    te: ['టికెట్', 'టికెట్లు', 'టికెట్ స్కానర్'],
+    view: 'view-ticket-scan'
+  });
+  I({
+    id: 'nav.money', label: 'Money mode', labelTe: 'డబ్బు మోడ్',
+    confirm: 'Opening Money mode', confirmTe: 'డబ్బు మోడ్ తెరుస్తున్నాను',
+    en: ['money mode', 'open money mode', 'money', 'wallet', 'open wallet', 'rupee notes', 'currency', 'cash'],
+    te: ['డబ్బు', 'డబ్బు మోడ్', 'నోటు', 'వాలెట్'],
+    view: 'view-money-mode'
+  });
+
+  /* ---------------- panels and toggles ---------------- */
+  I({
+    id: 'panel.blind', pri: 2, label: 'Touch controls', labelTe: 'తాకడం నియంత్రణలు',
+    confirm: 'Opening touch controls in Blind Mode', confirmTe: 'బ్లైండ్ మోడ్ తెరుస్తున్నాను',
+    en: ['blind mode', 'open touch controls', 'touch controls', 'touch control', 'blind controls',
+      'big buttons', 'touch mode', 'open blind mode'],
+    te: ['బ్లైండ్ మోడ్', 'తాకడం నియంత్రణలు', 'పెద్ద బటన్లు'],
+    view: 'view-controls',
+    run: function () { setTimeout(function () { toggleBlindMode(true); }, 250); }
+  });
+  I({
+    id: 'panel.blindoff', pri: 4, label: 'Close Blind Mode', confirm: 'Closing Blind Mode',
+    en: ['close blind mode', 'exit blind mode', 'stop blind mode', 'blind mode off', 'close touch controls'],
+    te: ['బ్లైండ్ మోడ్ మూసివేయి'],
+    run: function () { toggleBlindMode(false); }
+  });
+  I({
+    id: 'panel.present', label: 'Presentation', confirm: 'Opening presentation mode',
+    en: ['presentation', 'presentation mode', 'present mode', 'big screen', 'exhibition mode', 'projector mode'],
+    te: ['ప్రదర్శన', 'ప్రదర్శన మోడ్'],
+    run: openPresentation
+  });
+  I({
+    id: 'panel.presentoff', pri: 3, label: 'Close presentation', confirm: 'Closing presentation mode',
+    en: ['exit presentation', 'close presentation', 'stop presentation', 'presentation off'],
+    te: ['ప్రదర్శన మూసివేయి'],
+    run: closePresentation
+  });
+  I({
+    id: 'toggle.deep', label: 'Deep sleep', confirm: 'Deep sleep toggled',
+    en: ['deep sleep', 'deep sleep mode', 'sleep mode', 'power save', 'battery save'],
+    te: ['డీప్ స్లీప్', 'పవర్ సేవ్'],
+    view: 'view-controls',
+    run: toggleDeepSleep
+  });
+  I({
+    id: 'toggle.sonar', label: 'Sonar', confirm: '',
+    en: ['sonar', 'toggle sonar', 'sonar on', 'sonar off', 'radar', 'radar on', 'radar off'],
+    te: ['సోనార్', 'రాడార్'],
+    view: 'view-controls',
+    run: function () { actSonar(); }
+  });
+  I({
+    id: 'toggle.theme', label: 'Theme', el: 'themeToggle', confirm: 'Switching theme',
+    en: ['dark mode', 'light mode', 'toggle theme', 'change theme', 'theme', 'switch theme', 'night mode'],
+    te: ['డార్క్ మోడ్', 'లైట్ మోడ్', 'థీమ్'],
+    run: function () { }
+  });
+  I({
+    id: 'voice.off', pri: 5, label: 'Voice off', confirm: '',
+    en: ['turn off voice access', 'voice off', 'turn off the mic', 'mic off', 'stop listening',
+      'stop voice', 'voice access off', 'turn off listening'],
+    te: ['వాయిస్ ఆఫ్ చేయి', 'వినడం ఆపు', 'మైక్ ఆఫ్'],
+    run: function () { stopVoiceAccess(); }
+  });
+  I({
+    id: 'voice.on', pri: 5, label: 'Voice on', confirm: '',
+    en: ['turn on voice access', 'voice on', 'voice access on', 'start listening', 'listen to me',
+      'mic on', 'turn on the mic', 'start voice'],
+    te: ['వాయిస్ ఆన్ చేయి', 'వినండి', 'మైక్ ఆన్'],
+    run: function () { startVoiceAccess(); }
+  });
+  I({
+    id: 'act.mute', pri: 4, label: 'Mute replies', confirm: '',
+    en: ['be quiet', 'stop talking', 'mute', 'silence', 'mute replies', 'shut up'],
+    te: ['మౌనంగా ఉండు', 'మాట్లాడకు'],
+    run: actMute
+  });
+  I({
+    id: 'act.unmute', pri: 4, label: 'Unmute replies', confirm: '',
+    en: ['speak replies', 'start talking', 'unmute', 'unmute replies', 'talk to me'],
+    te: ['మాట్లాడు', 'అన్మ్యూట్'],
+    run: actUnmute
+  });
+
+  /* ---------------- hardware + demo ---------------- */
+  I({
+    id: 'act.connectusb', pri: 6, label: 'Connect USB', labelTe: 'యూఎస్‌బీ కనెక్ట్',
+    confirm: 'Opening Stick controls and asking for USB permission',
+    confirmTe: 'స్టిక్ నియంత్రణలు తెరిచి యూఎస్‌బీ అనుమతి అడుగుతున్నాను',
+    en: ['connect usb', 'usb connect', 'connect the stick', 'connect arduino', 'connect via usb',
+      'usb', 'connect the hardware', 'plug in the stick'],
+    te: ['యూఎస్‌బీ కనెక్ట్ చేయి', 'స్టిక్ కనెక్ట్ చేయి'],
+    view: 'view-stick-control',
+    run: function () { setTimeout(function () { connectUSB(); }, 300); }
+  });
+  I({
+    id: 'act.connectserial', pri: 6, label: 'Connect serial',
+    confirm: 'Asking for a serial port',
+    en: ['connect serial', 'serial connect', 'web serial', 'connect with serial', 'serial port'],
+    te: ['సీరియల్ కనెక్ట్ చేయి'],
+    view: 'view-stick-control',
+    run: function () { setTimeout(function () { connectSerial(); }, 300); }
+  });
+  I({
+    id: 'act.disconnect', pri: 4, label: 'Disconnect', confirm: 'Disconnected',
+    en: ['disconnect', 'disconnect stick', 'disconnect usb', 'unplug', 'disconnect the stick'],
+    te: ['డిస్‌కనెక్ట్', 'తీసివేయి'],
+    run: disconnectStick
+  });
+  I({
+    id: 'act.wake', label: 'Wake reset', confirm: 'Sending the wake reset pulse',
+    en: ['wake reset', 'reset the stick', 'wake reset pulse', 'reset arduino', 'restart the stick'],
+    te: ['స్టిక్ రీసెట్ చేయి'],
+    view: 'view-stick-control',
+    run: function () { setTimeout(wakeReset, 300); }
+  });
+  I({
+    id: 'act.demo', label: 'Demo mode', confirm: 'Demo mode on. The numbers are simulated.',
+    en: ['demo mode', 'open demo mode', 'demo telemetry', 'simulation', 'sim mode', 'start demo', 'demo'],
+    te: ['డెమో మోడ్', 'సిమ్యులేషన్'],
+    view: 'view-home',
+    run: function () { actDemo(true); }
+  });
+  I({
+    id: 'act.demooff', pri: 3, label: 'Demo off', confirm: 'Demo mode off',
+    en: ['stop demo', 'demo off', 'turn off demo mode', 'stop demo mode', 'end demo'],
+    te: ['డెమో ఆపు'],
+    run: function () { actDemo(false); }
+  });
+  I({
+    id: 'act.distance', pri: 3, label: 'Read distance', confirm: '',
+    en: ['read distance', 'obstacle distance', 'how far', 'distance now', 'what is the distance', 'distance'],
+    te: ['దూరం చెప్పు', 'దూరం ఎంత'],
+    run: function () { announceDistance(true); }
+  });
+  I({
+    id: 'act.battery', label: 'Battery', confirm: '',
+    en: ['battery', 'battery level', 'charge level', 'how much battery'],
+    te: ['బ్యాటరీ', 'బ్యాటరీ ఎంత'],
+    run: readBattery
+  });
+  I({
+    id: 'act.balance', pri: 3, label: 'Read balance', confirm: '',
+    en: ['wallet balance', 'read balance', 'my money', 'how much money', 'balance', 'how much is in my wallet'],
+    te: ['డబ్బు నిల్వ', 'బ్యాలెన్స్ చెప్పు'],
+    run: readBalance
+  });
+  I({
+    id: 'act.addmoney', label: 'Add note value', confirm: '',
+    en: ['add note value', 'add money', 'add to wallet', 'add the note'],
+    te: ['డబ్బు కలపు'],
+    view: 'view-money-mode',
+    run: function () { setTimeout(actAddMoney, 300); }
+  });
+  I({
+    id: 'act.spend', label: 'Spend', confirm: '',
+    en: ['spend', 'spend money', 'subtract money', 'take money out'],
+    te: ['డబ్బు ఖర్చు'],
+    view: 'view-money-mode',
+    run: function () { setTimeout(actSpendMoney, 300); }
+  });
+  I({
+    id: 'act.resetwallet', pri: 4, label: 'Reset wallet', confirm: '',
+    en: ['reset wallet', 'clear wallet', 'zero balance', 'empty the wallet'],
+    te: ['వాలెట్ రీసెట్'],
+    run: actResetWallet
+  });
+
+  /* ---------------- maps, guardian, register, settings ---------------- */
+  I({
+    id: 'act.locate', label: 'Locate me', confirm: 'Opening Track and finding your location',
+    en: ['locate me', 'find me', 'show my position', 'start gps', 'get my location', 'locate'],
+    te: ['నా స్థానం చూపించు', 'నన్ను కనుగొనండి'],
+    view: 'view-track',
+    run: actLocate
+  });
+  I({
+    id: 'act.target', label: 'Set target', confirm: 'Target set to your position',
+    en: ['set target', 'set target to my location', 'target here', 'set destination'],
+    te: ['గమ్యం నిర్ణయించు'],
+    view: 'view-track',
+    run: actSetTarget
+  });
+  I({
+    id: 'act.cleartrack', label: 'Clear track', confirm: 'Track cleared',
+    en: ['clear track', 'clear the track', 'remove track', 'clear guidance'],
+    te: ['ట్రాక్ తొలగించు'],
+    view: 'view-track',
+    run: actClearTrack
+  });
+  I({
+    id: 'act.guardianon', pri: 3, label: 'Guardian on', confirm: 'Guardian watch on',
+    en: ['guardian on', 'start guardian', 'enable guardian', 'turn on guardian', 'guardian watch on'],
+    te: ['గార్డియన్ ఆన్ చేయి'],
+    view: 'view-guardian',
+    run: function () { actGuardian(true); }
+  });
+  I({
+    id: 'act.guardianoff', pri: 3, label: 'Guardian off', confirm: 'Guardian watch off',
+    en: ['guardian off', 'stop guardian', 'disable guardian', 'turn off guardian', 'guardian watch off'],
+    te: ['గార్డియన్ ఆఫ్ చేయి'],
+    view: 'view-guardian',
+    run: function () { actGuardian(false); }
+  });
+  I({
+    id: 'act.register', pri: 2, label: 'Generate tracking ID', confirm: 'Tracking ID generated',
+    en: ['generate tracking id', 'generate id', 'register this device', 'new tracking id',
+      'create tracking id', 'tracking id'],
+    te: ['ట్రాకింగ్ ఐడి తయారు చేయి'],
+    view: 'view-register',
+    run: function () { setTimeout(actRegister, 300); }
+  });
+  I({
+    id: 'act.settings', label: 'Settings', confirm: 'Opening settings',
+    en: ['settings', 'open settings', 'api key', 'gemini key', 'set api key', 'add api key', 'preferences'],
+    te: ['సెట్టింగ్స్', 'ఏపీఐ కీ'],
+    run: actSettings
+  });
+  I({
+    id: 'act.clearlog', pri: 4, label: 'Clear log', confirm: 'Log cleared',
+    en: ['clear log', 'clear the log', 'erase log', 'delete log'],
+    te: ['లాగ్ తొలగించు'],
+    run: actClearLog
+  });
+  I({
+    id: 'act.copylog', label: 'Copy log', confirm: 'Log copied',
+    en: ['copy log', 'export log', 'share the log'],
+    te: ['లాగ్ కాపీ చేయి'],
+    run: actCopyLog
+  });
+  I({
+    id: 'act.readlog', label: 'Read log', confirm: '',
+    en: ['read the log', 'what happened', 'read the activity log', 'last events'],
+    te: ['లాగ్ చదువు'],
+    run: actReadLog
+  });
+
+  /* ---------------- scan actions: open the page and start it ---------------- */
+  I({
+    id: 'act.scannote', pri: 9, label: 'Scan rupee note', labelTe: 'నోటు స్కాన్',
+    confirm: 'Opening Money mode and scanning the note',
+    confirmTe: 'డబ్బు మోడ్ తెరిచి నోటు స్కాన్ చేస్తున్నాను',
+    en: ['scan this rupee note', 'scan note', 'scan this note', 'scan the note', 'check this note',
+      'rupee note', 'scan money', 'is this note real', 'check this currency note', 'scan currency'],
+    te: ['ఈ నోటు స్కాన్ చేయి', 'నోటు స్కాన్', 'డబ్బు నోటు చెక్ చేయి'],
+    view: 'view-money-mode',
+    run: actScanNote
+  });
+  I({
+    id: 'act.scanobject', pri: 8, label: 'Scan object', labelTe: 'వస్తువు స్కాన్',
+    confirm: 'Opening Scan and looking for objects',
+    confirmTe: 'స్కాన్ తెరిచి వస్తువులు చూస్తున్నాను',
+    en: ['scan this object', 'scan object', 'scan an object', 'detect object', 'what is in front of me',
+      'scan ahead', 'object scan', 'recognise object', 'recognize object', 'look ahead', 'detect objects'],
+    te: ['వస్తువు స్కాన్ చేయి', 'ముందు ఏమి ఉంది', 'వస్తువులు చూడు'],
+    view: 'view-cam-scan',
+    run: actScanObject
+  });
+  I({
+    id: 'act.expiry', pri: 9, label: 'Expiry date', labelTe: 'గడువు తేదీ',
+    confirm: 'Opening Scan and reading the expiry date',
+    confirmTe: 'స్కాన్ తెరిచి గడువు తేదీ చదువుతున్నాను',
+    en: ['expiry', 'expiry date', 'expire date', 'check expiry', 'scan expiry', 'read expiry',
+      'expiry date check', 'check the expiry date', 'expiry check', 'use by date', 'best before'],
+    te: ['గడువు తేదీ', 'గడువు తేదీ చెక్ చేయి', 'ఎక్స్‌పైరీ తేదీ'],
+    view: 'view-cam-scan',
+    run: actExpiry
+  });
+  I({
+    id: 'act.ticketscan', pri: 8, label: 'Scan ticket', confirm: 'Opening Tickets and reading the ticket',
+    en: ['scan this ticket', 'read this ticket', 'scan the ticket', 'read the ticket', 'scan a ticket',
+      'read my ticket', 'scan ticket'],
+    te: ['టికెట్ స్కాన్ చేయి', 'టికెట్ చదువు'],
+    view: 'view-ticket-scan',
+    run: actTicket
+  });
+  I({
+    id: 'act.light', pri: 7, label: 'Room light', confirm: 'Checking the room light',
+    en: ['light on off', 'is the light on', 'room light', 'check light', 'check the light',
+      'light check', 'is it dark', 'lights on'],
+    te: ['లైట్ చెక్ చేయి', 'లైట్ ఉందా'],
+    view: 'view-cam-scan',
+    run: actLight
+  });
+  I({
+    id: 'act.color', pri: 7, label: 'Detect colour', confirm: 'Checking the colour',
+    en: ['detect colour', 'detect color', 'what colour', 'what color', 'check colour', 'check color',
+      'colour', 'color'],
+    te: ['రంగు చెప్పు', 'రంగు ఏమిటి'],
+    view: 'view-cam-scan',
+    run: actColor
+  });
+  I({
+    id: 'act.readobjects', pri: 5, label: 'Read results', confirm: '',
+    en: ['read results', 'read the objects', 'what did you see', 'read the detections'],
+    te: ['ఫలితాలు చదువు'],
+    run: readObjects
+  });
+  I({
+    id: 'act.stopcamera', pri: 6, label: 'Stop camera', confirm: 'Camera stopped',
+    en: ['stop camera', 'camera off', 'close camera', 'turn off camera', 'stop the camera'],
+    te: ['కెమెరా ఆపు'],
+    run: function () { stopAllCameras('voice command'); }
+  });
+  I({
+    id: 'act.startcamera', pri: 6, label: 'Start camera', confirm: 'Camera started',
+    en: ['start camera', 'open camera', 'open camera now', 'start the camera', 'camera on'],
+    te: ['కెమెరా ఆన్ చేయి'],
+    view: 'view-cam-scan',
+    run: function () { setTimeout(startCamScan, 300); }
+  });
+  I({
+    id: 'act.panic', pri: 7, label: 'Panic alert', labelTe: 'అత్యవసర సహాయం',
+    confirm: 'Emergency alert in three seconds. Say cancel to stop it.',
+    confirmTe: 'మూడు సెకన్లలో అత్యవసర అలర్ట్. ఆపడానికి క్యాన్సిల్ చెప్పండి.',
+    en: ['panic', 'emergency', 'help me', 'sos', 'call for help', 'panic alert'],
+    te: ['అత్యవసరం', 'సహాయం', 'ప్రాణాపాయం'],
+    view: 'view-home',
+    run: function () { setTimeout(startPanic, 300); }
+  });
+  I({
+    id: 'act.cancel', pri: 9, label: 'Cancel', confirm: 'Cancelled',
+    en: ['cancel', 'cancel panic', 'stop panic', 'cancel the alert', 'abort'],
+    te: ['రద్దు', 'క్యాన్సిల్'],
+    run: function () { cancelPanic(); }
+  });
+  I({
+    id: 'act.help', pri: 8, label: 'Help', confirm: '',
+    en: ['help', 'what can you do', 'commands', 'list commands', 'what can i say', 'show commands'],
+    te: ['సహాయం చేయి', 'ఏమి చేయగలవు', 'ఆదేశాలు చెప్పు'],
+    run: actHelp
+  });
+
+  /* ---------------- matching ---------------- */
   function hasPhrase(n, p) {
+    if (!p) return false;
     try {
       return new RegExp('(^| )' + p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '( |$)').test(n);
     } catch (e) { return n.indexOf(p) >= 0; }
   }
 
-  function builtinExact(n) {
-    var best = null, bestLen = 0;
-    BUILTIN.forEach(function (e) {
-      e.p.forEach(function (p) {
-        if (hasPhrase(n, p) && p.length > bestLen) { best = e; bestLen = p.length; }
-      });
-    });
+  function findIntent(n) {
+    var best = null, bestPri = -1, bestLen = 0;
+    for (var i = 0; i < INTENTS.length; i++) {
+      var it = INTENTS[i];
+      for (var j = 0; j < it._p.length; j++) {
+        var p = it._p[j];
+        if (hasPhrase(n, p)) {
+          var pri = it.pri || 0;
+          if (pri > bestPri || (pri === bestPri && p.length > bestLen)) {
+            best = it; bestPri = pri; bestLen = p.length;
+          }
+        }
+      }
+    }
     return best;
   }
 
-  /* word-level fuzzy: every word of a command phrase must fuzzy-match a word we heard */
-  function builtinFuzzy(n) {
+  function intentFuzzy(n, minScore) {
     var words = n.split(' ').filter(Boolean);
     if (!words.length) return null;
-    var best = null, bestScore = 0;
-    BUILTIN.forEach(function (e) {
-      e.p.forEach(function (p) {
-        var pw = p.split(' ');
+    var best = null, bestScore = 0, bestPri = -1;
+    for (var i = 0; i < INTENTS.length; i++) {
+      var it = INTENTS[i];
+      for (var j = 0; j < it._p.length; j++) {
+        var pw = it._p[j].split(' ').filter(Boolean);
+        if (!pw.length) continue;
         var hits = 0;
-        pw.forEach(function (w) {
+        for (var k = 0; k < pw.length; k++) {
+          var w = pw[k];
           var tol = Math.max(1, Math.floor(w.length * 0.34));
-          if (words.some(function (x) { return lev(x, w) <= tol; })) hits++;
-        });
+          for (var m = 0; m < words.length; m++) {
+            if (lev(words[m], w) <= tol) { hits++; break; }
+          }
+        }
         var score = hits / pw.length;
-        if (score > bestScore) { bestScore = score; best = e; }
-      });
+        var pri = it.pri || 0;
+        if (score > bestScore || (score === bestScore && score > 0 && pri > bestPri)) {
+          bestScore = score; best = it; bestPri = pri;
+        }
+      }
+    }
+    if (!best || bestScore < (minScore || 0.999)) return null;
+    return { intent: best, score: bestScore };
+  }
+
+  var Q_START = /^(what|who|where|when|why|how|which|whose|is|are|was|were|can|could|do|does|did|will|should|would)\b/;
+  var Q_TE = /(ఎక్కడ|ఏమిటి|ఎవరు|ఎందుకు|ఎలా|ఎప్పుడు|ఏంటి|ఏం)/;
+  var ASK_START = /^(ask|ask auralis|tell me|explain|define|చెప్పు|వివరించు)\b/;
+
+  function isQuestion(n) { return Q_START.test(n) || Q_TE.test(n); }
+
+  /* ---------------- run ---------------- */
+  function announce(it) {
+    var c = (S.lang === 'te' && it.confirmTe) ? it.confirmTe : it.confirm;
+    if (c) speak(c, false, true);
+  }
+
+  function safeRun(it) {
+    try { if (it.run) it.run(); }
+    catch (e) {
+      log('voice', 'Intent ' + it.id + ' failed: ' + e.message);
+      speak('That did not work.');
+    }
+  }
+
+  function runIntent(it) {
+    var target = null;
+    if (it.view) target = document.querySelector('.dock-btn[data-view="' + it.view + '"]');
+    else if (it.el) target = document.getElementById(it.el);
+    var label = (S.lang === 'te' && it.labelTe) ? it.labelTe : it.label;
+
+    if (target) {
+      moveCursorTo(target, label);
+      setTimeout(function () {
+        try { target.click(); } catch (e) { }
+        cursorLabel(label);
+        setTimeout(function () {
+          safeRun(it);
+          announce(it);
+          cursorHomeSoon();
+        }, 240);
+      }, 620);
+    } else {
+      cursorLabel(label);
+      safeRun(it);
+      announce(it);
+      cursorHomeSoon();
+    }
+    log('voice', 'Intent ' + it.id + ' (' + (it.label || it.id) + ')');
+  }
+
+  /* =======================================================================
+     GENERIC CONTROL RESOLVER
+     Anything visible and clickable on the page can be reached by name:
+     buttons, dock items, toggles, links, list rows, sliders, upload labels.
+     The named intents above only cover what a label cannot express.
+     ======================================================================= */
+  var STOP = {
+    the: 1, a: 1, an: 1, this: 1, that: 1, these: 1, those: 1, please: 1, now: 1, it: 1,
+    to: 1, me: 1, my: 1, for: 1, and: 1, do: 1, can: 1, you: 1, i: 1, is: 1, are: 1,
+    of: 1, in: 1, on: 1, off: 1, open: 1, click: 1, press: 1, tap: 1, go: 1, select: 1,
+    choose: 1, show: 1, turn: 1, that: 1, there: 1, here: 1, up: 1, down: 1, just: 1
+  };
+
+  var CONTROL_SEL = 'button, a[href], label[for], input, select, textarea, [role="switch"], ' +
+    '[role="button"], [role="tab"], [role="checkbox"], .dock-btn, .tgl';
+
+  function overlayRoot() {
+    if ($('#blindOverlay') && $('#blindOverlay').classList.contains('open')) return $('#blindOverlay');
+    if ($('#presentOverlay') && $('#presentOverlay').classList.contains('open')) return $('#presentOverlay');
+    if ($('#panicModal') && $('#panicModal').classList.contains('open')) return $('#panicModal');
+    return document;
+  }
+
+  function controlLabel(el) {
+    var parts = [];
+    var iconWord = '';
+    var al = el.getAttribute('aria-label');
+    if (al) parts.push(al);
+    var ti = el.getAttribute('title');
+    if (ti) parts.push(ti);
+    var txt = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (txt) parts.push(txt);
+    var ph = el.getAttribute('placeholder');
+    if (ph) parts.push(ph);
+    var svg = el.querySelector('svg');
+    if (svg) {
+      var m = (svg.getAttribute('class') || '').match(/lucide-([a-z0-9-]+)/);
+      if (m) iconWord = m[1].replace(/-/g, ' ');
+    }
+    if (!iconWord) {
+      var i2 = el.querySelector('[data-lucide]');
+      if (i2) iconWord = (i2.getAttribute('data-lucide') || '').replace(/-/g, ' ');
+    }
+    if (iconWord) parts.push(iconWord);
+    if (el.tagName === 'INPUT') {
+      if (el.type === 'range') parts.push('slider');
+      else if (el.type === 'file') parts.push('upload file');
+      else if (el.type === 'checkbox') parts.push('checkbox');
+    }
+    if (!parts.length) {
+      var row = el.closest ? el.closest('.switch') : null;
+      if (row) {
+        var sl = row.querySelector('.swlabel');
+        if (sl && sl.textContent.trim()) parts.push(sl.textContent.trim());
+        var ss = row.querySelector('.swsub');
+        if (ss && ss.textContent.trim()) parts.push(ss.textContent.trim());
+      }
+    }
+    if (!parts.length) {
+      var wrap = el.closest ? el.closest('label') : null;
+      if (wrap && wrap.textContent.trim()) parts.push(wrap.textContent.replace(/\s+/g, ' ').trim());
+    }
+    var full = parts.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+    if (!full) return null;
+    var nice = (el.getAttribute('aria-label') || el.getAttribute('title') ||
+      (el.innerText || '').replace(/\s+/g, ' ').trim() ||
+      el.getAttribute('placeholder') || iconWord || '').trim();
+    if (!nice) {
+      var row2 = el.closest ? el.closest('.switch') : null;
+      var sl2 = row2 ? row2.querySelector('.swlabel') : null;
+      nice = (sl2 && sl2.textContent.trim()) || full.split(' ').slice(0, 4).join(' ');
+    }
+    return { full: full, nice: nice };
+  }
+
+  function isShown(el) {
+    if (!el || el.disabled) return false;
+    if (el.type === 'hidden') return false;
+    var view = el.closest ? el.closest('.view') : null;
+    if (view && !view.classList.contains('active')) return false;
+    if (el.closest('.hidden')) return false;
+    var r = el.getBoundingClientRect();
+    if (r.width < 8 || r.height < 8) return false;
+    var cs = window.getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity || '1') < 0.15) return false;
+    return true;
+  }
+
+  function visibleControls() {
+    var root = overlayRoot();
+    var nodes = root.querySelectorAll(CONTROL_SEL);
+    var out = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.closest('#voiceCursor') || el.closest('#toastHost')) continue;
+      if (!isShown(el)) continue;
+      var lab = controlLabel(el);
+      if (!lab || !lab.full) continue;
+      out.push({ el: el, label: lab.nice, s: normTxt(lab.full) });
+    }
+    return out;
+  }
+
+  function domScore(n, words, c) {
+    if (!c.s) return 0;
+    if (c.s === n) return 1.4;
+    if (hasPhrase(n, c.s) || n.indexOf(c.s) >= 0) return 1.25;
+    var d = lev(n, c.s);
+    var sim = 1 - d / Math.max(n.length, c.s.length);
+    var meaningful = words.filter(function (w) { return !STOP[w] && w.length > 1; });
+    if (!meaningful.length) meaningful = words.filter(function (w) { return w.length > 1; });
+    if (!meaningful.length) return sim;
+    var lw = c.s.split(' ');
+    var hits = 0;
+    meaningful.forEach(function (w) {
+      if (c.s.indexOf(w) >= 0) { hits++; return; }
+      for (var i = 0; i < lw.length; i++) {
+        if (lev(w, lw[i]) <= Math.max(1, Math.floor(w.length * 0.3))) { hits++; return; }
+      }
     });
-    return bestScore >= 0.999 ? best : null;
+    var cov = hits / meaningful.length;
+    var base = Math.max(sim, cov * 1.1);
+    try {
+      var r = c.el.getBoundingClientRect();
+      if (r.top >= 0 && r.bottom <= window.innerHeight) base += 0.06;
+    } catch (e) { }
+    return base;
+  }
+
+  function resolveControl(n) {
+    var words = n.split(' ').filter(Boolean);
+    var list = visibleControls();
+    var best = null, bestScore = 0;
+    for (var i = 0; i < list.length; i++) {
+      var sc = domScore(n, words, list[i]);
+      if (sc > bestScore) { bestScore = sc; best = list[i]; }
+    }
+    if (best && bestScore >= 0.6) return { control: best, score: bestScore, list: list };
+    return { control: null, score: bestScore, list: list };
+  }
+
+  function clickControl(c, n) {
+    var el = c.el;
+    var label = c.label.length > 34 ? c.label.slice(0, 34) : c.label;
+    var r0 = el.getBoundingClientRect();
+    var offscreen = r0.top < 0 || r0.bottom > window.innerHeight;
+    if (offscreen) {
+      try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      catch (e) { try { el.scrollIntoView(); } catch (e2) { } }
+    }
+    var settle = offscreen ? 520 : 0;
+    setTimeout(function () { moveCursorTo(el, label); }, settle);
+    setTimeout(function () {
+      try { el.focus({ preventScroll: true }); } catch (e) { }
+      try { el.click(); } catch (e) { log('voice', 'Click failed on ' + label + ': ' + e.message); }
+      var tag = (el.tagName || '').toLowerCase();
+      var type = (el.getAttribute('type') || '').toLowerCase();
+      setTimeout(function () {
+        var state = el.getAttribute('aria-checked');
+        if (state === 'true' || state === 'false') {
+          speak('Clicking ' + label + '. It is now ' + (state === 'true' ? 'on' : 'off') + '.', false, true);
+        } else if (tag === 'input' && (type === 'text' || type === 'tel' || type === 'password' || type === 'number')) {
+          speak('Clicking ' + label + '. That is a text field, you can type now.', false, true);
+        } else if (tag === 'select') {
+          speak('Clicking ' + label + '. That is a dropdown list.', false, true);
+        } else if (type === 'file') {
+          speak('Clicking ' + label + '. Choose a file.', false, true);
+        } else {
+          speak('Clicking ' + label + '.', false, true);
+        }
+      }, 320);
+      cursorHomeSoon();
+    }, settle + 620);
+    log('voice', 'Generic click: "' + n + '" -> ' + label);
+  }
+
+  function speakVisibleChoices(n, list) {
+    var words = n.split(' ').filter(Boolean);
+    var scored = list.map(function (c) { return { c: c, s: domScore(n, words, c) }; })
+      .sort(function (a, b) { return b.s - a.s; })
+      .filter(function (x) { return x.s > 0.15; })
+      .slice(0, 3)
+      .map(function (x) { return x.c.label; });
+    if (!scored.length) {
+      scored = list.slice(0, 3).map(function (c) { return c.label; });
+    }
+    if (!scored.length) {
+      speak('I did not catch that, and there is nothing to click on this page. Say help.', true);
+      return;
+    }
+    speak('I did not catch that. On this page you can say: ' + scored.join(', ') + '.', true, true);
+  }
+
+  function askByVoice(raw) {
+    if (currentView !== 'view-ask-ai') switchView('view-ask-ai');
+    cursorLabel('Ask AI');
+    askAI(raw);
   }
 
   function routeIntent(raw, n) {
-    var hit = builtinExact(n);
-    if (hit) { hit.run(); return; }
+    var words = n.split(' ').filter(Boolean);
 
+    /* a pending "did you mean" question */
+    if (pendingSuggestion && Date.now() - pendingSuggestion.at < 12000) {
+      if (/^(yes|yeah|yep|ok|okay|do it|please do|అవును|సరే|చేయి)$/.test(n)) {
+        var sug = pendingSuggestion.intent;
+        pendingSuggestion = null;
+        runIntent(sug);
+        return;
+      }
+      if (/^(no|nope|cancel|వద్దు|కాదు)$/.test(n)) {
+        pendingSuggestion = null;
+        speak('Okay, cancelled.');
+        return;
+      }
+    }
+    pendingSuggestion = null;
+
+    /* "ask ..." with a real question after it goes straight to Ask AI */
+    if (ASK_START.test(n) && words.length >= 3) { askByVoice(raw); return; }
+
+    /* the user's own saved phrases win */
     var lib = S.cursors.map(function (c) { return { s: normTxt(c.phrase), action: c.action, phrase: c.phrase }; });
     for (var i = 0; i < lib.length; i++) {
-      if (lib[i].s && (hasPhrase(n, lib[i].s) || n === lib[i].s)) {
+      if (lib[i].s && hasPhrase(n, lib[i].s)) {
         log('voice', 'Library phrase "' + lib[i].phrase + '" -> ' + lib[i].action);
         runAction(lib[i].action);
         return;
@@ -1484,21 +2360,32 @@ video{aspect-ratio:4/3;object-fit:cover}
       return;
     }
 
-    var dockList = $$('.dock-btn').map(function (b) {
-      return { s: normTxt(b.textContent), action: 'view:' + b.getAttribute('data-view') };
-    });
-    var d = fuzzyPick(n, dockList);
-    if (d) { runAction(d.action); return; }
+    /* a named intent: the things a label cannot express */
+    var hit = findIntent(n);
+    if (hit) { runIntent(hit); return; }
 
-    var bf = builtinFuzzy(n);
-    if (bf) { bf.run(); return; }
+    /* a question is answered, not clicked */
+    if (isQuestion(n)) { askByVoice(raw); return; }
 
-    if (/^(ask|what|who|how|why|tell|is|can|do|does|where|when|which)/.test(n)) {
-      askAI(raw);
+    /* anything visible on this page, by its own name */
+    var found = resolveControl(n);
+    if (found.control) { clickControl(found.control, n); return; }
+
+    /* fuzzy named intent: typos, dropped syllables, Telugu variants */
+    var fz = intentFuzzy(n, 0.999);
+    if (fz) { runIntent(fz.intent); return; }
+
+    /* nothing matched: offer the closest named thing, then the visible ones */
+    var loose = intentFuzzy(n, 0.6);
+    if (loose && loose.intent) {
+      pendingSuggestion = { intent: loose.intent, at: Date.now() };
+      var lbl = (S.lang === 'te' && loose.intent.labelTe) ? loose.intent.labelTe : loose.intent.label;
+      speak('I did not catch that. Did you mean ' + lbl + '? Say yes to do it.', true);
+      log('voice', 'Unmatched "' + raw + '", suggested ' + loose.intent.id);
       return;
     }
     log('voice', 'No intent matched: ' + raw);
-    speak('I did not catch that. Try: open money mode, or read distance.');
+    speakVisibleChoices(n, found.list);
   }
 
   function runAction(action) {
@@ -1602,12 +2489,12 @@ video{aspect-ratio:4/3;object-fit:cover}
 
   function announceDistance(force) {
     var d = T.dist;
-    speak(d == null ? 'No distance reading. Connect the stick first.' : distWord(d), force);
+    speak(d == null ? 'No distance reading. Connect the stick first.' : distWord(d), force, true);
   }
 
   function readBattery() {
-    if (T.batt == null) { speak('Battery level not available yet.'); return; }
-    speak('Battery ' + Math.round(T.batt) + ' percent');
+    if (T.batt == null) { speak('Battery level not available yet.', false, true); return; }
+    speak('Battery ' + Math.round(T.batt) + ' percent', false, true);
   }
   /* =======================================================================
      HOME: panic, presentation mode, demo telemetry
@@ -1909,36 +2796,36 @@ video{aspect-ratio:4/3;object-fit:cover}
 
   function stickAnswer(q) {
     var n = normTxt(q);
-    if (/(distance|obstacle|clear|centimetre|centimeter| cm|close)/.test(n)) {
+    if (/(distance|obstacle|clear|centimetre|centimeter| cm|close|దూరం)/.test(n)) {
       return T.dist == null
         ? 'No distance reading yet. Connect the stick on the Stick page, or turn on demo telemetry.'
         : 'Obstacle distance is ' + Math.round(T.dist) + ' centimetres. ' + distWord(T.dist) + '.';
     }
-    if (/(battery|charge|power)/.test(n)) {
+    if (/(battery|charge|power|బ్యాటరీ)/.test(n)) {
       return T.batt == null ? 'Battery level is not available on this device.' : 'Battery is ' + Math.round(T.batt) + ' percent.';
     }
-    if (/(module|ultrasonic|buzzer|gsm|water)/.test(n)) {
+    if (/(module|ultrasonic|buzzer|gsm|water|మాడ్యూల్)/.test(n)) {
       return 'Modules: ultrasonic ' + onOff(S.modules.ultrasonicOn) + ', buzzer ' + onOff(S.modules.buzzerOn) +
         ', GSM ' + onOff(S.modules.gsmOn) + ', water sensor ' + onOff(S.modules.waterOn) + '.';
     }
-    if (/(stick|connected|link|arduino|hardware)/.test(n)) {
+    if (/(stick|connected|link|arduino|hardware|స్టిక్|కనెక్ట్)/.test(n)) {
       return T.link ? 'The stick is connected. Last packet at ' + hhmmss(new Date(T.last)) + '.'
         : 'The stick is not connected. Open the Stick page and connect over USB.';
     }
-    if (/(wallet|balance|money|rupee)/.test(n)) {
+    if (/(wallet|balance|money|rupee|డబ్బు|నిల్వ|బ్యాలెన్స్)/.test(n)) {
       return 'Wallet balance is ' + (S.wallet.balance || 0) + ' rupees.';
     }
-    if (/(tracking id|device id|registered|registration)/.test(n)) {
+    if (/(tracking id|device id|registered|registration|నమోదు|ఐడి)/.test(n)) {
       return S.device ? 'Tracking ID ' + S.device.id + '.' : 'This device is not registered yet. Open the Register page.';
     }
-    if (/(where am i|location|gps|position)/.test(n)) {
+    if (/(where am i|location|gps|position|ఎక్కడ|స్థానం|లొకేషన్)/.test(n)) {
       return lastPos ? 'You are at ' + lastPos.lat.toFixed(5) + ', ' + lastPos.lng.toFixed(5) + ', accuracy ' + Math.round(lastPos.acc) + ' metres.'
         : 'No GPS fix yet. Open the Track page and allow location.';
     }
-    if (/(time|date|today)/.test(n)) {
+    if (/(time|date|today|సమయం|తేదీ)/.test(n)) {
       return 'It is ' + new Date().toLocaleString('en-IN') + '.';
     }
-    if (/(auralis|project|ganesh|slepc|inspire|school)/.test(n)) {
+    if (/(auralis|project|ganesh|slepc|inspire|school|ప్రాజెక్ట్)/.test(n)) {
       return 'Auralis AI is the software of the Obstacle Detector, application ISE023, built by G. Ganesh of Class 10, ZPHS Ayodhyapuram, for SLEPC 2027 INSPIRE Awards-MANAK. Guide teacher G. Naveen.';
     }
     if (/(deep sleep|sleep)/.test(n)) {
@@ -1957,7 +2844,7 @@ video{aspect-ratio:4/3;object-fit:cover}
     if (local) {
       addMsg('bot', local);
       setAiStatus('Answered from live telemetry.');
-      if (S.speakReplies) speak(local);
+      if (S.speakReplies) speak(local, false, true);
       log('ai', 'Telemetry answer: ' + q);
       return;
     }
@@ -2808,7 +3695,7 @@ video{aspect-ratio:4/3;object-fit:cover}
 
   function detectObjects() {
     if (window.__visionScanBusy) { toast('Scan already running'); return; }
-    if (!STREAMS.cam) { toast('Start the camera first'); return; }
+    if (!STREAMS.cam) { toast('Start the camera first'); speak('The camera is still starting. Say it again in a second.', true); return; }
     window.__visionScanBusy = true;
     setText('#camStatus', 'Scanning...');
     loadCamModels().then(function (m) {
@@ -2847,7 +3734,7 @@ video{aspect-ratio:4/3;object-fit:cover}
     return 'I can see ' + top.join(', ') + '.';
   }
 
-  function readObjects() { speak(readDetectionsText()); }
+  function readObjects() { speak(readDetectionsText(), false, true); }
 
   /* ---- expiry date ---- */
   function parseDates(text) {
@@ -2864,7 +3751,7 @@ video{aspect-ratio:4/3;object-fit:cover}
   }
 
   function checkExpiry() {
-    if (!STREAMS.cam) { toast('Start the camera first'); return; }
+    if (!STREAMS.cam) { toast('Start the camera first'); speak('The camera is still starting. Say it again in a second.', true); return; }
     if (window.__visionScanBusy) { toast('Scan already running'); return; }
     window.__visionScanBusy = true;
     setText('#camExpiryOut', 'Reading the date...');
@@ -2923,7 +3810,7 @@ video{aspect-ratio:4/3;object-fit:cover}
 
   /* ---- room light + colour, fully offline ---- */
   function lightCheck() {
-    if (!STREAMS.cam) { toast('Start the camera first'); return; }
+    if (!STREAMS.cam) { toast('Start the camera first'); speak('The camera is still starting. Say it again in a second.', true); return; }
     var frame = grabFrame('#camVideo', '#camCanvas', 240);
     if (!frame) { toast('No frame yet'); return; }
     var st = frameStats(frame);
@@ -2941,7 +3828,7 @@ video{aspect-ratio:4/3;object-fit:cover}
   }
 
   function colorCheck() {
-    if (!STREAMS.cam) { toast('Start the camera first'); return; }
+    if (!STREAMS.cam) { toast('Start the camera first'); speak('The camera is still starting. Say it again in a second.', true); return; }
     var frame = grabFrame('#camVideo', '#camCanvas', 240);
     if (!frame) { toast('No frame yet'); return; }
     var st = frameStats(frame);
@@ -3202,7 +4089,7 @@ video{aspect-ratio:4/3;object-fit:cover}
   }
 
   function scanNote() {
-    if (!STREAMS.money) { toast('Start the camera first'); return; }
+    if (!STREAMS.money) { toast('Start the camera first'); speak('The camera is still starting. Say it again in a second.', true); return; }
     if (window.__visionScanBusy) { toast('A scan is already running'); return; }
     var frame = grabFrame('#moneyVideo', '#moneyCanvas', 1200);
     if (!frame) { toast('No camera frame yet'); return; }
@@ -3321,7 +4208,7 @@ video{aspect-ratio:4/3;object-fit:cover}
   }
 
   function readBalance() {
-    speak('Wallet balance is ' + (S.wallet.balance || 0) + ' rupees', true);
+    speak('Wallet balance is ' + (S.wallet.balance || 0) + ' rupees', true, true);
     renderWallet();
   }
   /* =======================================================================
@@ -3770,9 +4657,12 @@ video{aspect-ratio:4/3;object-fit:cover}
     log('app', 'Auralis AI ' + VER + ' ready');
     setTimeout(registerSW, 600);
     addMsg('sys', 'Auralis AI ready. Ask about the obstacle distance, the battery, or anything else.');
-    setText('#builtinCmds', BUILTIN.map(function (b) {
-      return '<div class="ln"><span class="c">voice</span><span class="m">' + esc(b.p.join(' / ')) + '</span></div>';
-    }).join(''));
+    var cmdRows = INTENTS.map(function (it) {
+      var first = (it.en || [])[0] || it.id;
+      return '<div class="ln"><span class="c">voice</span><span class="m">' + esc(first) + '</span></div>';
+    }).join('');
+    setText('#builtinCmds', cmdRows);
+    setText('#voiceHintCount', INTENTS.length + ' voice commands');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -3785,6 +4675,10 @@ video{aspect-ratio:4/3;object-fit:cover}
     log: function () { return S.log; },
     view: function (id) { switchView(id); },
     intent: function (t) { routeIntent(String(t), normTxt(t)); },
+    intents: function () { return INTENTS.map(function (i) { return { id: i.id, label: i.label, en: i.en, te: i.te }; }); },
+    lastSpoken: function () { return voice.lastText || ''; },
+    spokenHistory: function () { return voice.history || []; },
+    cursor: function () { var c = cursorEl(); return c ? { cls: c.className, transform: c.style.transform, label: (document.getElementById('voiceCursorLabel') || {}).textContent } : null; },
     hear: function (t) { handleHeard(String(t)); },
     voiceState: function () { return { speaking: voice.speaking, queued: voice.queue.length, lastEndAt: voice.lastEndAt, heard: voice.heard.length }; },
     ask: function (t) { askAI(t); },
