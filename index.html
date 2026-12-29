@@ -586,7 +586,7 @@ video{aspect-ratio:4/3;object-fit:cover}
     <div class="kv" style="margin-top:.6rem">
       <dt>Gemini</dt><dd id="keyStatus">Not saved</dd>
       <dt>Sarvam</dt><dd id="sarvamStatus">Not saved</dd>
-      <dt>Version</dt><dd id="aboutVersion">auralis-ai-v11</dd>
+      <dt>Version</dt><dd id="aboutVersion">auralis-ai-v12</dd>
     </div>
   </div>
 
@@ -954,7 +954,7 @@ video{aspect-ratio:4/3;object-fit:cover}
   /* ------------------------- tiny helpers ------------------------- */
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var VER = 'auralis-ai-v11';
+  var VER = 'auralis-ai-v12';
   var LS_KEY = 'auralis.state.v10';
   var LS_SYNC = 'auralis.cursor.sync.v10';
 
@@ -4661,7 +4661,7 @@ video{aspect-ratio:4/3;object-fit:cover}
       var first = (it.en || [])[0] || it.id;
       return '<div class="ln"><span class="c">voice</span><span class="m">' + esc(first) + '</span></div>';
     }).join('');
-    setText('#builtinCmds', cmdRows);
+    var __bc = $('#builtinCmds'); if (__bc) __bc.innerHTML = cmdRows;
     setText('#voiceHintCount', INTENTS.length + ' voice commands');
   }
 
