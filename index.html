@@ -129,6 +129,17 @@ button{font-family:inherit}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
 @media(max-width:420px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){
+  .appbar{gap:.32rem;padding-left:.5rem;padding-right:.5rem}
+  .brand{gap:.4rem}
+  .brand>div{min-width:0}
+  .brand .logo{width:30px;height:30px;flex:0 0 30px;font-size:13px;border-radius:9px}
+  .brand b{font-size:.85rem}
+  .brand small{font-size:.54rem;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .appbar .chip{font-size:.6rem;padding:.2rem .38rem;gap:.22rem}
+  .appbar .iconbtn{width:30px;height:30px;flex:0 0 30px;border-radius:9px}
+  .appbar .iconbtn svg{width:17px;height:17px}
+}
 
 /* ---- inputs ---- */
 input[type=text],input[type=tel],input[type=password],input[type=number],select,textarea{
@@ -165,6 +176,12 @@ input[type=range]{width:100%;accent-color:var(--primary);height:32px}
   backdrop-filter:blur(14px);scrollbar-width:none;
 }
 .dock::-webkit-scrollbar{display:none}
+.dock-more{
+  position:sticky;bottom:-.35rem;display:none;align-items:center;justify-content:center;
+  margin-top:-.15rem;padding:.1rem 0 .02rem;font-size:.7rem;line-height:1;color:var(--muted);
+  background:linear-gradient(to top,var(--card) 55%,transparent);pointer-events:none;
+}
+.dock.more-below .dock-more{display:flex}
 .dock-btn{
   width:52px;min-height:46px;border-radius:13px;border:1px solid transparent;background:transparent;
   color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
@@ -185,6 +202,8 @@ input[type=range]{width:100%;accent-color:var(--primary);height:32px}
 .kv dt{color:var(--muted);font-weight:600}
 .kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .mono{font-family:ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace;font-size:.74rem}
+.proto{overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+.proto .mono{overflow-wrap:anywhere;word-break:break-word}
 .logbox{
   min-height:64px;max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:11px;
   background:var(--bg2);padding:.5rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.68rem;line-height:1.55;
@@ -327,6 +346,7 @@ video{aspect-ratio:4/3;object-fit:cover}
   <button class="dock-btn" data-view="view-cam-scan"><i data-lucide="camera"></i><span class="dl">Scan</span></button>
   <button class="dock-btn" data-view="view-ticket-scan"><i data-lucide="scan-text"></i><span class="dl">Tickets</span></button>
   <button class="dock-btn" data-view="view-money-mode"><i data-lucide="banknote"></i><span class="dl">Money</span></button>
+  <div class="dock-more" id="dockMore" aria-hidden="true">&#9662;</div>
 </nav>
 
 <main class="wrap" id="main">
@@ -586,7 +606,7 @@ video{aspect-ratio:4/3;object-fit:cover}
     <div class="kv" style="margin-top:.6rem">
       <dt>Gemini</dt><dd id="keyStatus">Not saved</dd>
       <dt>Sarvam</dt><dd id="sarvamStatus">Not saved</dd>
-      <dt>Version</dt><dd id="aboutVersion">auralis-ai-v12</dd>
+      <dt>Version</dt><dd id="aboutVersion">auralis-ai-v13</dd>
     </div>
   </div>
 
@@ -757,7 +777,7 @@ video{aspect-ratio:4/3;object-fit:cover}
 
   <div class="card">
     <h2><span class="dot"></span>Protocol</h2>
-    <div class="tiny" style="line-height:1.7">
+    <div class="tiny proto" style="line-height:1.7">
       Every line is one JSON object, newline terminated, 115200 baud.<br />
       App to stick: <span class="mono">{"cmd":"ping"}</span> &middot; <span class="mono">{"cmd":"module","name":"ultrasonic","on":true}</span> &middot; <span class="mono">{"cmd":"wake_reset"}</span> &middot; <span class="mono">{"cmd":"panic"}</span><br />
       Stick to app: <span class="mono">{"t":"telemetry","cm":14,"servo":90,"touch":false,"modules":{"ultrasonic":true,"buzzer":true,"gsm":true,"water":true},"audio":"OBSTACLE.WAV"}</span>
@@ -954,7 +974,7 @@ video{aspect-ratio:4/3;object-fit:cover}
   /* ------------------------- tiny helpers ------------------------- */
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var VER = 'auralis-ai-v12';
+  var VER = 'auralis-ai-v13';
   var LS_KEY = 'auralis.state.v10';
   var LS_SYNC = 'auralis.cursor.sync.v10';
 
@@ -1079,6 +1099,13 @@ video{aspect-ratio:4/3;object-fit:cover}
     'view-cam-scan', 'view-ticket-scan', 'view-money-mode'];
 
   var currentView = null;
+  function updateDockHint() {
+    var d = $('#dock');
+    if (!d) return;
+    var more = d.scrollHeight - d.scrollTop - d.clientHeight > 4;
+    d.classList.toggle('more-below', more);
+  }
+
   function switchView(id, silent) {
     if (VIEW_IDS.indexOf(id) < 0) return;
     stopAllCameras('view switch');
@@ -2511,7 +2538,7 @@ video{aspect-ratio:4/3;object-fit:cover}
     panicTimer = setInterval(function () {
       panicCount--;
       if (panicCount <= 0) { clearInterval(panicTimer); panicTimer = null; firePanic(); }
-      else setText('#panicText', 'Alert will fire in ' + panicCount + ' seconds. Cancel if this was a mistake.');
+      else setText('#panicText', 'Alert will fire in ' + panicCount + (panicCount === 1 ? ' second' : ' seconds') + '. Cancel if this was a mistake.');
     }, 1000);
   }
   function cancelPanic() {
@@ -4227,6 +4254,11 @@ video{aspect-ratio:4/3;object-fit:cover}
     });
 
     /* dock */
+    var dockEl = $('#dock');
+    if (dockEl) {
+      dockEl.addEventListener('scroll', updateDockHint, { passive: true });
+      window.addEventListener('resize', updateDockHint);
+    }
     $$('.dock-btn').forEach(function (b) {
       b.addEventListener('click', function () { switchView(b.getAttribute('data-view')); });
     });
@@ -4653,6 +4685,8 @@ video{aspect-ratio:4/3;object-fit:cover}
     updateNet();
     initBattery();
     switchView(S.view || 'view-home', true);
+    updateDockHint();
+    setTimeout(updateDockHint, 200);
     icons();
     log('app', 'Auralis AI ' + VER + ' ready');
     setTimeout(registerSW, 600);
