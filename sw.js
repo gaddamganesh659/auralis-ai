@@ -1,7 +1,7 @@
-/* Auralis AI service worker - cache auralis-ai-v15
+/* Auralis AI service worker - cache auralis-ai-v16
    Network-first with an offline app-shell fallback.
    Live API calls (Gemini, Sarvam, Wikipedia) always go straight to the network. */
-var CACHE = 'auralis-ai-v15';
+var CACHE = 'auralis-ai-v16';
 var SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 var BYPASS = ['googleapis.com', 'sarvam.ai', 'wikipedia.org'];
 
