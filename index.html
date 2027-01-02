@@ -240,6 +240,30 @@ video{aspect-ratio:4/3;object-fit:cover}
 .hero h1{font-size:1.22rem;letter-spacing:-.01em}
 .hero .sub{font-size:.76rem;color:var(--muted)}
 .hero .badge{position:absolute;top:.7rem;right:.7rem}
+
+/* ---- ownership band (exhibition credits) ---- */
+.own-band{
+  display:flex;align-items:stretch;gap:.55rem;
+  padding:.5rem .6rem .5rem .55rem;margin-bottom:.75rem;
+  border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(135deg,rgba(79,70,229,.20),rgba(124,58,237,.10)),var(--card);
+  box-shadow:var(--shadow);
+}
+.own-band .own-bar{width:4px;flex:0 0 4px;border-radius:999px;background:linear-gradient(180deg,var(--primary),var(--accent))}
+.own-band .own-lines{min-width:0;display:flex;flex-direction:column;gap:.08rem}
+.own-band .own-name{font-size:1.05rem;font-weight:850;letter-spacing:-.01em;line-height:1.12;color:var(--text)}
+.own-band .own-school{font-size:.75rem;font-weight:700;color:var(--text);line-height:1.2}
+.own-band .own-exh{font-size:.64rem;font-weight:650;color:var(--muted);line-height:1.25}
+.own-band .own-guide{font-size:.6rem;font-weight:600;color:var(--muted2);line-height:1.2}
+.own-band .own-nb{white-space:nowrap}
+@media (max-height:520px){
+  .own-band{padding:.32rem .5rem;margin-bottom:.5rem;gap:.45rem}
+  .own-band .own-lines{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:.6rem;row-gap:0}
+  .own-band .own-name{font-size:1rem}
+  .own-band .own-school{font-size:.7rem}
+  .own-band .own-exh{font-size:.64rem}
+  .own-band .own-guide{font-size:.6rem}
+}
 .panic{
   width:100%;padding:1.1rem;border-radius:18px;border:0;cursor:pointer;
   background:linear-gradient(135deg,#ef4444,#991b1b);color:#fff;font-weight:900;
@@ -360,6 +384,17 @@ video{aspect-ratio:4/3;object-fit:cover}
 
 <!-- ================= 1. HOME ================= -->
 <section class="view active" id="view-home">
+  <!-- ownership band: exhibition credits -->
+  <div class="own-band" id="ownBand" role="note" aria-label="Project ownership">
+    <div class="own-bar" aria-hidden="true"></div>
+    <div class="own-lines">
+      <div class="own-name">Gaddam Ganesh</div>
+      <div class="own-school">ZPHS Ayodhyapuram</div>
+      <div class="own-exh">SLEPC State Level Exhibition - <span class="own-nb">INSPIRE Awards-MANAK 2026-27</span></div>
+      <div class="own-guide">Guide Teacher: G. Naveen Sir</div>
+    </div>
+  </div>
+
   <div class="hero">
     <span class="badge chip good"><i data-lucide="activity"></i><b id="homeLink">No stick</b></span>
     <h1>Auralis AI</h1>
@@ -614,7 +649,7 @@ video{aspect-ratio:4/3;object-fit:cover}
     <div class="kv" style="margin-top:.6rem">
       <dt>Gemini</dt><dd id="keyStatus">Not saved</dd>
       <dt>Sarvam</dt><dd id="sarvamStatus">Not saved</dd>
-      <dt>Version</dt><dd id="aboutVersion">auralis-ai-v14</dd>
+      <dt>Version</dt><dd id="aboutVersion">auralis-ai-v15</dd>
     </div>
   </div>
 
@@ -983,7 +1018,7 @@ video{aspect-ratio:4/3;object-fit:cover}
   /* ------------------------- tiny helpers ------------------------- */
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var VER = 'auralis-ai-v14';
+  var VER = 'auralis-ai-v15';
   var LS_KEY = 'auralis.state.v10';
   var LS_SYNC = 'auralis.cursor.sync.v10';
 
