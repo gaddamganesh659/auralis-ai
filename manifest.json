@@ -1,7 +1,7 @@
 {
-  "name": "Auralis AI - Obstacle Detector (ISE023)",
+  "name": "Obstacle Detector - Auralis AI software",
   "short_name": "Auralis AI",
-  "description": "Auralis AI - AI for Blind Persons. Obstacle Detector, SLEPC 2027 INSPIRE Awards-MANAK, Application No ISE023. Built by G. Ganesh, Class 10, ZPHS Ayodhyapuram.",
+  "description": "Obstacle Detector project by Gaddam Ganesh, ZPHS Ayodhyapuram, for the SLEPC State Level Exhibition, INSPIRE Awards-MANAK 2026-27. Auralis AI is the software that runs the detector: obstacle alerts, live telemetry, sonar radar, demo mode and offline use.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -11,11 +11,35 @@
   "theme_color": "#050814",
   "lang": "en-IN",
   "dir": "ltr",
-  "categories": ["utilities", "health", "education"],
+  "categories": [
+    "utilities",
+    "health",
+    "education"
+  ],
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

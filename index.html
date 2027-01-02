@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="google-site-verification" content="llmH0hz-5kVOHQlOVN-byszw0uAC-XqsYICINXSSSpA" />
 <meta name="theme-color" content="#050814" />
-<meta name="description" content="Auralis AI - AI for Blind Persons. Obstacle Detector, SLEPC 2027 INSPIRE Awards-MANAK, Application No ISE023. Built by G. Ganesh, ZPHS Ayodhyapuram." />
+<meta name="description" content="Obstacle Detector - a smart stick for blind persons, run by the Auralis AI software. SLEPC State Level Exhibition, INSPIRE Awards-MANAK 2026-27, Application No ISE023. Built by Gaddam Ganesh, ZPHS Ayodhyapuram." />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Auralis AI" />
 <meta name="mobile-web-app-capable" content="yes" />
-<title>Auralis AI &middot; Obstacle Detector (ISE023)</title>
+<title>Obstacle Detector &middot; Auralis AI software (ISE023)</title>
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" href="./icon-192.png" sizes="192x192" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -237,9 +237,10 @@ video{aspect-ratio:4/3;object-fit:cover}
   background:linear-gradient(135deg,rgba(79,70,229,.22),rgba(124,58,237,.12)),var(--card);
   margin-bottom:.75rem;position:relative;overflow:hidden;
 }
-.hero h1{font-size:1.22rem;letter-spacing:-.01em}
+.hero{padding-top:2.2rem}
+.hero h1{font-size:1.4rem;letter-spacing:-.02em;line-height:1.1}
 .hero .sub{font-size:.76rem;color:var(--muted)}
-.hero .badge{position:absolute;top:.7rem;right:.7rem}
+.hero .badge{position:absolute;top:.55rem;right:.6rem}
 
 /* ---- ownership band (exhibition credits) ---- */
 .own-band{
@@ -256,6 +257,11 @@ video{aspect-ratio:4/3;object-fit:cover}
 .own-band .own-exh{font-size:.64rem;font-weight:650;color:var(--muted);line-height:1.25}
 .own-band .own-guide{font-size:.6rem;font-weight:600;color:var(--muted2);line-height:1.2}
 .own-band .own-nb{white-space:nowrap}
+.foot-credit{
+  text-align:center;font-size:.66rem;line-height:1.6;color:var(--muted2);
+  padding:.2rem .4rem 1.2rem;letter-spacing:.01em;
+}
+.foot-credit b{color:var(--text);font-size:.72rem;letter-spacing:.02em}
 @media (max-height:520px){
   .own-band{padding:.32rem .5rem;margin-bottom:.5rem;gap:.45rem}
   .own-band .own-lines{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:.6rem;row-gap:0}
@@ -351,8 +357,8 @@ video{aspect-ratio:4/3;object-fit:cover}
   <div class="brand">
     <div class="logo">A</div>
     <div>
-      <b>Auralis AI</b>
-      <small>Obstacle Detector</small>
+      <b>Obstacle Detector</b>
+      <small>Auralis AI software</small>
     </div>
   </div>
   <div class="spacer"></div>
@@ -397,8 +403,8 @@ video{aspect-ratio:4/3;object-fit:cover}
 
   <div class="hero">
     <span class="badge chip good"><i data-lucide="activity"></i><b id="homeLink">No stick</b></span>
-    <h1>Auralis AI</h1>
-    <div class="sub">AI for Blind Persons &middot; built by G. Ganesh, Class 10 &middot; ZPHS Ayodhyapuram</div>
+    <h1>Obstacle Detector</h1>
+    <div class="sub">Auralis AI is the software that runs it &middot; AI for blind persons</div>
     <div class="row" style="margin-top:.7rem">
       <span class="pill">SLEPC 2027 &middot; INSPIRE-MANAK</span>
       <span class="pill">App. No. ISE023</span>
@@ -596,8 +602,8 @@ video{aspect-ratio:4/3;object-fit:cover}
   <div class="card">
     <h2><span class="dot"></span>Project</h2>
     <dl class="kv">
-      <dt>Project</dt><dd>Obstacle Detector &middot; Auralis AI</dd>
-      <dt>Software</dt><dd>Auralis AI &ndash; AI for Blind Persons Built by Ganesh for SLEPC</dd>
+      <dt>Project</dt><dd>Obstacle Detector &middot; smart stick for blind persons</dd>
+      <dt>Software</dt><dd>Auralis AI &middot; the software that runs the detector (this app)</dd>
       <dt>Application No.</dt><dd>ISE023</dd>
       <dt>Scheme</dt><dd>SLEPC 2027 INSPIRE Awards-MANAK</dd>
       <dt>Exhibition</dt><dd>State Level Exhibition, St. Alphonsus High School, Nalgonda &middot; 6-8 January 2027</dd>
@@ -649,7 +655,7 @@ video{aspect-ratio:4/3;object-fit:cover}
     <div class="kv" style="margin-top:.6rem">
       <dt>Gemini</dt><dd id="keyStatus">Not saved</dd>
       <dt>Sarvam</dt><dd id="sarvamStatus">Not saved</dd>
-      <dt>Version</dt><dd id="aboutVersion">auralis-ai-v15</dd>
+      <dt>Version</dt><dd id="aboutVersion">auralis-ai-v16</dd>
     </div>
   </div>
 
@@ -661,6 +667,12 @@ video{aspect-ratio:4/3;object-fit:cover}
       <button class="btn small" id="logExport"><i data-lucide="download"></i> Copy log</button>
       <button class="btn small danger" id="logClear"><i data-lucide="trash-2"></i> Clear</button>
     </div>
+  </div>
+
+  <div class="foot-credit">
+    <b>Obstacle Detector</b> &middot; software: Auralis AI<br />
+    Built by Gaddam Ganesh &middot; ZPHS Ayodhyapuram &middot; Guide Teacher: G. Naveen Sir<br />
+    SLEPC State Level Exhibition &middot; INSPIRE Awards-MANAK 2026-27
   </div>
 </section>
 
@@ -986,7 +998,7 @@ video{aspect-ratio:4/3;object-fit:cover}
       <div class="ps"><b id="pStatus">--</b><span>Stick link</span></div>
       <div class="ps"><b id="pAlerts">0</b><span>Alerts logged</span></div>
     </div>
-    <div class="present-sub" id="pFooter">G. Ganesh &middot; Class 10 &middot; ZPHS Ayodhyapuram &middot; Guide: G. Naveen, SA (Phy-Sci)</div>
+    <div class="present-sub" id="pFooter">Gaddam Ganesh &middot; Class 10 &middot; ZPHS Ayodhyapuram &middot; Guide Teacher: G. Naveen Sir</div>
     <button class="btn ghost" id="presentExit" style="align-self:center;border-color:rgba(255,255,255,.4);color:#fff"><i data-lucide="x"></i> Exit presentation</button>
   </div>
 </div>
@@ -1018,7 +1030,7 @@ video{aspect-ratio:4/3;object-fit:cover}
   /* ------------------------- tiny helpers ------------------------- */
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var VER = 'auralis-ai-v15';
+  var VER = 'auralis-ai-v16';
   var LS_KEY = 'auralis.state.v10';
   var LS_SYNC = 'auralis.cursor.sync.v10';
 
